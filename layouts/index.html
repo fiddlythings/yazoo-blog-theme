@@ -1,19 +1,23 @@
 {{/* Home feed: a 3-column grid of post tiles, paginated. The featured post(s)
      (category "featured", case-insensitive) are pinned as the FIRST tile(s) on
-     page 1, flagged "Featured"; they also remain in the normal stream below (not
-     deduped). "featured" is never in the nav (fixed Travel + Field Notes list). */}}
+     page 1, flagged "Featured", and are REMOVED from the normal stream (deduped
+     — owner's choice 2026-12-03): a featured post shows once, as the pinned tile.
+     "featured" is never in the nav (fixed Travel + Field Notes list). */}}
 {{ define "main" }}
   {{ $posts := where .Site.RegularPages "Type" "post" }}
 
+  {{/* Partition posts into featured (pinned) and the normal stream. */}}
   {{ $featured := slice }}
+  {{ $stream := slice }}
   {{ range $p := $posts }}
+    {{ $isFeat := false }}
     {{ range $p.Params.categories }}
-      {{ if eq (lower .) "featured" }}{{ $featured = $featured | append $p }}{{ end }}
+      {{ if eq (lower .) "featured" }}{{ $isFeat = true }}{{ end }}
     {{ end }}
+    {{ if $isFeat }}{{ $featured = $featured | append $p }}{{ else }}{{ $stream = $stream | append $p }}{{ end }}
   {{ end }}
-  {{ $featured = $featured | uniq }}
 
-  {{ $paginator := .Paginate $posts }}
+  {{ $paginator := .Paginate $stream }}
   <div class="feed">
     {{ if eq $paginator.PageNumber 1 }}
       {{ range $featured }}{{ partial "post-summary.html" (dict "page" . "featured" true) }}{{ end }}
