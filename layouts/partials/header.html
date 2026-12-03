@@ -1,6 +1,10 @@
 <header class="site">
+  {{/* Logo points UP to the parent brand (company site), opening a new tab — not
+       the blog home. Overridable via Params.company_url; defaults to the canonical
+       site so it works on Micro.blog with no config. */}}
+  {{ $company := .Site.Params.company_url | default "https://yazoobikes.com/" }}
   <div class="mast">
-    <a class="mark" href="{{ "/" | relURL }}" aria-label="Yazoo Bikes — home">
+    <a class="mark" href="{{ $company }}" target="_blank" rel="noopener" aria-label="Yazoo Bikes — company site">
       <img src="{{ "img/yazoo-bikes-lockup.svg" | relURL }}" alt="Yazoo Bikes" width="74" height="90">
     </a>
   </div>
