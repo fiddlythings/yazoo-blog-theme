@@ -1,0 +1,22 @@
+{{/* One feed card. Mirrors real Micro.blog posts: lead image is the first image
+     in the body (optional .Params.image override), excerpt is the plain-text
+     summary. Title-less notes render with a permalink instead of a heading. */}}
+{{/* lead image = the first <img> in the body (not any element's src — a post can
+     open with a video or embed), with an optional .Params.image override. */}}
+{{ $imgs := findRE `<img[^>]+src="[^"]+"` .Content 1 }}
+{{ $lead := .Params.image }}
+{{ if and (not $lead) (gt (len $imgs) 0) }}{{ $lead = replaceRE `(?s).*?src="([^"]+)".*` "$1" (index $imgs 0) }}{{ end }}
+<article class="card h-entry">
+  {{ with $lead }}
+  <a class="u-url" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img class="photo" src="{{ . }}" alt="" loading="lazy"></a>
+  {{ end }}
+  {{ if .Title }}
+  <h2 class="p-name"><a class="u-url" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p>{{ .Summary | plainify | htmlUnescape | truncate 180 }}{{ if .Truncated }} <a class="more" href="{{ .RelPermalink }}">Read more &rarr;</a>{{ end }}</p>
+  <div class="date"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></div>
+  {{ else }}
+  {{ $ex := trim (.Summary | plainify | htmlUnescape) " \n\t\r" }}
+  {{ with $ex }}<p>{{ . | truncate 180 }}</p>{{ end }}
+  <a class="permalink u-url" href="{{ .RelPermalink }}"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></a>
+  {{ end }}
+</article>

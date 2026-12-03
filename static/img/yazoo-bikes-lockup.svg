@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2496.0 3046.4" role="img" aria-label="Yazoo Bikes" fill="#cb5e28">
+  <path transform="translate(0.0 1472.0) scale(1 -1)" d="M256 1472H448V0H0V384H256V448H0V1472H192V768H256Z"/>
+  <path transform="translate(512.0 1472.0) scale(1 -1)" d="M192 0H0V1472H448V0H256V448H192ZM192 1088V768H256V1088Z"/>
+  <path transform="translate(1024.0 1472.0) scale(1 -1)" d="M448 448H192V384H448V0H0V1024H256V1088H0V1472H448Z"/>
+  <path transform="translate(1536.0 1472.0) scale(1 -1)" d="M448 0H0V1472H448ZM256 384V1088H192V384Z"/>
+  <path transform="translate(2048.0 1472.0) scale(1 -1)" d="M448 0H0V1472H448ZM256 384V1088H192V384Z"/>
+  <path transform="translate(0.0 3046.4) scale(1 -1)" d="M448 1088V0H0V1472H256V1088ZM192 384H256V704H192Z"/>
+  <path transform="translate(576.0 3046.4) scale(1 -1)" d="M192 1024V0H0V1024ZM0 1088V1472H192V1088Z"/>
+  <path transform="translate(896.0 3046.4) scale(1 -1)" d="M448 704V0H256V448H192V0H0V1472H192V1024H256V1472H448V768H256V704Z"/>
+  <path transform="translate(1472.0 3046.4) scale(1 -1)" d="M448 960V512H192V448H448V0H0V1472H448V1024H192V960Z"/>
+  <path transform="translate(2048.0 3046.4) scale(1 -1)" d="M0 448V1472H448V1088H192V1024H448V0H0V384H256V448Z"/>
+</svg>

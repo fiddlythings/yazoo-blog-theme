@@ -1,0 +1,9 @@
+{{/* Home feed: reverse-chronological single column of post cards, paginated. */}}
+{{ define "main" }}
+  {{ $posts := where .Site.RegularPages "Type" "post" }}
+  {{ $paginator := .Paginate $posts }}
+  {{ range $paginator.Pages }}
+    {{ partial "post-summary.html" . }}
+  {{ end }}
+  {{ partial "pagination.html" . }}
+{{ end }}

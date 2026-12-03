@@ -1,0 +1,10 @@
+{{/* Category term page (Travel / Field Notes): the feed, filtered to this
+     category's posts. Reuses the feed card + pagination. */}}
+{{ define "main" }}
+  <h1 class="cat-title">{{ .Title }}</h1>
+  {{ $paginator := .Paginate .Pages }}
+  {{ range $paginator.Pages }}
+    {{ partial "post-summary.html" . }}
+  {{ end }}
+  {{ partial "pagination.html" . }}
+{{ end }}

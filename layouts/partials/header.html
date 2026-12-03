@@ -1,0 +1,12 @@
+<header class="site">
+  <div class="mast">
+    <a class="mark" href="{{ "/" | relURL }}" aria-label="Yazoo Bikes — home">
+      <img src="{{ "img/yazoo-bikes-lockup.svg" | relURL }}" alt="Yazoo Bikes" width="74" height="90">
+    </a>
+  </div>
+  <nav class="cats" aria-label="Categories">
+    <a href="{{ "categories/travel/" | relURL }}"{{ if eq .RelPermalink "/categories/travel/" }} aria-current="page"{{ end }}>Travel</a>
+    <a href="{{ "categories/field-notes/" | relURL }}"{{ if eq .RelPermalink "/categories/field-notes/" }} aria-current="page"{{ end }}>Field Notes</a>
+  </nav>
+</header>
+{{ partial "banner.html" . }}

@@ -1,0 +1,11 @@
+name = "Yazoo"
+license = "MIT"
+licenselink = ""
+description = "Photo-forward travel / field-notes theme for Micro.blog in Yazoo's identity."
+homepage = "https://blog.yazoobikes.com"
+min_version = "0.91.2"
+tags = ["blog", "photos", "microblog", "minimal"]
+features = ["categories", "pagination"]
+
+[author]
+  name = "Yazoo"

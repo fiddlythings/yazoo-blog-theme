@@ -1,0 +1,9 @@
+{{/* Minimal home/list — proves the skeleton renders with the Micro.blog head.
+     Replaced by the real card feed in Task 4. */}}
+{{ define "main" }}
+  {{ range where .Site.RegularPages "Type" "post" }}
+    <article class="card">
+      {{ if .Title }}<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ end }}
+    </article>
+  {{ end }}
+{{ end }}

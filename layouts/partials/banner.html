@@ -1,0 +1,7 @@
+{{/* Header banner. On Micro.blog, set params.banner_url to the Uploads CDN URL
+     (images in the theme repo are not cloned). Locally it falls back to the
+     static asset so the build renders offline. */}}
+<div class="banner">
+  <img src="{{ with .Site.Params.banner_url }}{{ . }}{{ else }}{{ "img/header.png" | relURL }}{{ end }}"
+       alt="" width="2400" height="1050" fetchpriority="high">
+</div>

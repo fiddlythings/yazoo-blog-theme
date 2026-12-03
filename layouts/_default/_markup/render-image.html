@@ -1,0 +1,4 @@
+{{/* Markdown image render hook: every body photo is lazy-loaded and keeps its
+     alt text (empty alt is correct for these captionless photos). CSS makes them
+     full-width stacked. */}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">

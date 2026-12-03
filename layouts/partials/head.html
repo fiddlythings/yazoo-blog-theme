@@ -1,0 +1,24 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ block "title" . }}{{ with .Title }}{{ . }} — {{ end }}{{ .Site.Title }}{{ end }}</title>
+
+{{/* --- Fraunces, self-hosted (OFL, no Reserved Font Name). Declared in the
+      head so display type is available before custom.css paints; the Yazo
+      webfont is NEVER served (RFN) — the wordmark is an outlined SVG. --- */}}
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/Fraunces.woff2" | relURL }}" crossorigin>
+<style>
+@font-face{font-family:Fraunces;src:url({{ "fonts/Fraunces.woff2" | relURL }}) format('woff2');font-weight:100 900;font-display:swap}
+</style>
+
+{{/* --- Micro.blog head contract ---
+      Delegated to the platform's own partial rather than reproduced here.
+      On live Micro.blog this is provided by the built-in "Blank" base (template
+      lookup: custom theme -> built-in design -> Blank), so it always carries the
+      full, current contract (rel=me via params.author.username, IndieAuth
+      authorization_endpoint/token_endpoint, micropub, microsub, webmention,
+      subscribe, EditURI, favicon, custom.css?theme_seconds, and the plugins_css
+      / plugins_html injection ranges). We deliberately do NOT ship our own
+      microblog_head.html in the theme, so the platform copy wins live; a local
+      fixture under exampleSite/ lets the theme build offline. See
+      references/microblog-head.md. */}}
+{{ partial "microblog_head.html" . }}

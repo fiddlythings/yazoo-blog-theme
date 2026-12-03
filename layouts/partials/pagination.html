@@ -1,0 +1,12 @@
+{{/* Numbered pagination in the mockup's style (.pager / .cur / .nx). Call with
+     the page as context, after .Paginate has run. */}}
+{{ $pg := .Paginator }}
+{{ if gt $pg.TotalPages 1 }}
+<nav class="pager" aria-label="Pagination">
+  {{ range $pg.Pagers }}
+    {{ if eq . $pg }}<span class="cur" aria-current="page">{{ .PageNumber }}</span>
+    {{ else }}<a href="{{ .URL }}">{{ .PageNumber }}</a>{{ end }}
+  {{ end }}
+  {{ if $pg.HasNext }}<a class="nx" href="{{ $pg.Next.URL }}">Next &rarr;</a>{{ end }}
+</nav>
+{{ end }}
