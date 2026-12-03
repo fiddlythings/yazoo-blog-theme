@@ -1,9 +1,37 @@
-{{/* Home feed: reverse-chronological single column of post cards, paginated. */}}
+{{/* Home feed: reverse-chronological single column of post cards, paginated.
+     A "Featured" (pinned) section sits above the feed on page 1 only: every post
+     in the "featured" category (case-insensitive), newest first. Featured posts
+     ALSO stay in the normal stream below (not deduped). "featured" is never in
+     the nav (the nav is a fixed Travel + Field Notes list in header.html). */}}
 {{ define "main" }}
   {{ $posts := where .Site.RegularPages "Type" "post" }}
-  {{ $paginator := .Paginate $posts }}
-  {{ range $paginator.Pages }}
-    {{ partial "post-summary.html" . }}
+
+  {{/* Collect featured posts, preserving $posts' newest-first order. */}}
+  {{ $featured := slice }}
+  {{ range $p := $posts }}
+    {{ range $p.Params.categories }}
+      {{ if eq (lower .) "featured" }}{{ $featured = $featured | append $p }}{{ end }}
+    {{ end }}
   {{ end }}
-  {{ partial "pagination.html" . }}
+  {{ $featured = $featured | uniq }}
+
+  {{ $paginator := .Paginate $posts }}
+
+  {{/* Pinned block: page 1 only, and only when something is actually featured
+       (no empty label/furniture otherwise). */}}
+  {{ if eq $paginator.PageNumber 1 }}
+    {{ with $featured }}
+    <section class="featured" aria-label="Featured">
+      <p class="eyebrow">Featured</p>
+      {{ range . }}{{ partial "post-summary.html" . }}{{ end }}
+    </section>
+    {{ end }}
+  {{ end }}
+
+  <section class="feed">
+    {{ range $paginator.Pages }}
+      {{ partial "post-summary.html" . }}
+    {{ end }}
+    {{ partial "pagination.html" . }}
+  </section>
 {{ end }}

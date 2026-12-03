@@ -41,6 +41,12 @@ nav.cats a:hover,nav.cats a[aria-current="page"]{color:var(--orange)}
 /* ---------- category heading ---------- */
 .cat-title{font-family:Fraunces;font-weight:560;font-size:30px;line-height:1.1;text-align:center;letter-spacing:-.01em;margin:8px 0 34px;color:var(--ink)}
 
+/* ---------- featured (pinned) ---------- */
+/* Pinned posts at the top of the home feed. The eyebrow marks them as featured
+   (not just newest); a hairline separates the block from the normal stream. */
+.featured{margin:0 0 10px;padding:0 0 6px;border-bottom:1px solid var(--line)}
+.featured .eyebrow{font-family:Fraunces;font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;color:var(--orange);margin:0 0 20px}
+
 /* ---------- feed cards ---------- */
 main{padding:40px 0 10px}
 article.card{margin:0 0 46px}
