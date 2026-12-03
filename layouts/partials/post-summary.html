@@ -1,28 +1,23 @@
-{{/* One feed card. Mirrors real Micro.blog posts: lead image is the first image
-     in the body (optional .Params.image override), excerpt is the plain-text
-     summary. Title-less notes render with a permalink instead of a heading. */}}
+{{/* One feed/grid tile. Called with a dict: {page, featured}. A uniform cropped
+     lead photo (or a text tile when the post has no image) + title + date. No
+     excerpt — tiles stay uniform in the 3-column grid. featured=true adds the
+     "Featured" flag (the pinned first tile on the home page). Title-less notes
+     render with no heading (photo + date). */}}
+{{ $page := .page }}
+{{ $featured := .featured }}
 {{/* lead image = the first <img> in the body (not any element's src — a post can
      open with a video or embed), with an optional .Params.image override. */}}
-{{ $imgs := findRE `<img[^>]+src="[^"]+"` .Content 1 }}
-{{ $lead := .Params.image }}
+{{ $imgs := findRE `<img[^>]+src="[^"]+"` $page.Content 1 }}
+{{ $lead := $page.Params.image }}
 {{ if and (not $lead) (gt (len $imgs) 0) }}{{ $lead = replaceRE `(?s).*?src="([^"]+)".*` "$1" (index $imgs 0) }}{{ end }}
-<article class="card h-entry">
-  {{ with $lead }}
-  <a class="u-url" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img class="photo" src="{{ . }}" alt="" loading="lazy"></a>
-  {{ end }}
-  {{ if .Title }}
-  <h2 class="p-name"><a class="u-url" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-  {{/* Skip the excerpt when it only repeats the title — common for photo posts
-       where the caption IS the headline (Micro.blog auto-summary == title).
-       Posts with distinct body prose still show their teaser. */}}
-  {{ $ex := trim (.Summary | plainify | htmlUnescape) " \n\t\r" }}
-  {{ if and $ex (ne (lower $ex) (lower (trim .Title " \n\t\r"))) }}
-  <p>{{ $ex | truncate 180 }}{{ if .Truncated }} <a class="more" href="{{ .RelPermalink }}">Read more &rarr;</a>{{ end }}</p>
-  {{ end }}
-  <div class="date"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></div>
+<article class="card h-entry{{ if $featured }} card--featured{{ end }}{{ if not $lead }} card--text{{ end }}">
+  {{ if $lead }}
+  <a class="tile u-url" href="{{ $page.RelPermalink }}"{{ with $page.Title }} aria-label="{{ . }}"{{ end }}><img class="photo" src="{{ $lead }}" alt="" loading="lazy"></a>
+  {{ if $featured }}<span class="flag">Featured</span>{{ end }}
+  {{ with $page.Title }}<h2 class="p-name"><a class="u-url" href="{{ $page.RelPermalink }}">{{ . }}</a></h2>{{ end }}
   {{ else }}
-  {{ $ex := trim (.Summary | plainify | htmlUnescape) " \n\t\r" }}
-  {{ with $ex }}<p>{{ . | truncate 180 }}</p>{{ end }}
-  <a class="permalink u-url" href="{{ .RelPermalink }}"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></a>
+  <a class="tile tile--text u-url" href="{{ $page.RelPermalink }}"><span class="p-name">{{ with $page.Title }}{{ . }}{{ else }}{{ $page.Summary | plainify | htmlUnescape | truncate 70 }}{{ end }}</span></a>
+  {{ if $featured }}<span class="flag">Featured</span>{{ end }}
   {{ end }}
+  <a class="permalink u-url" href="{{ $page.RelPermalink }}"><time class="dt-published" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "Jan 2, 2006" }}</time></a>
 </article>

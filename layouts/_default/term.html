@@ -1,10 +1,10 @@
 {{/* Category term page (Travel / Field Notes): the feed, filtered to this
-     category's posts. Reuses the feed card + pagination. */}}
+     category's posts, in the same 3-column grid. No featured pinning here. */}}
 {{ define "main" }}
   <h1 class="cat-title">{{ .Title }}</h1>
   {{ $paginator := .Paginate .Pages }}
-  {{ range $paginator.Pages }}
-    {{ partial "post-summary.html" . }}
-  {{ end }}
+  <div class="feed">
+    {{ range $paginator.Pages }}{{ partial "post-summary.html" (dict "page" . "featured" false) }}{{ end }}
+  </div>
   {{ partial "pagination.html" . }}
 {{ end }}
