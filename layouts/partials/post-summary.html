@@ -12,7 +12,13 @@
   {{ end }}
   {{ if .Title }}
   <h2 class="p-name"><a class="u-url" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-  <p>{{ .Summary | plainify | htmlUnescape | truncate 180 }}{{ if .Truncated }} <a class="more" href="{{ .RelPermalink }}">Read more &rarr;</a>{{ end }}</p>
+  {{/* Skip the excerpt when it only repeats the title — common for photo posts
+       where the caption IS the headline (Micro.blog auto-summary == title).
+       Posts with distinct body prose still show their teaser. */}}
+  {{ $ex := trim (.Summary | plainify | htmlUnescape) " \n\t\r" }}
+  {{ if and $ex (ne (lower $ex) (lower (trim .Title " \n\t\r"))) }}
+  <p>{{ $ex | truncate 180 }}{{ if .Truncated }} <a class="more" href="{{ .RelPermalink }}">Read more &rarr;</a>{{ end }}</p>
+  {{ end }}
   <div class="date"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></div>
   {{ else }}
   {{ $ex := trim (.Summary | plainify | htmlUnescape) " \n\t\r" }}

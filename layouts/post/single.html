@@ -1,0 +1,25 @@
+{{/* Single POST page. Micro.blog posts live in the "post" section, and Hugo's
+     lookup gives layouts/post/single.html priority over _default/single.html —
+     the built-in design ships its own post/single.html, so a custom theme MUST
+     override at THIS path or the platform's default post layout wins (verified
+     live 2026-12-03). Keep in step with _default/single.html (used for pages).
+     Micro.blog post bodies are markdown; photos render full-width via CSS
+     (.post img), portraits stay in-column. Title-less notes get no heading.
+     Comments are Micro.blog's native conversation.js. */}}
+{{ define "main" }}
+<article class="post h-entry">
+  {{ if .Title }}<h1 class="p-name">{{ .Title }}</h1>{{ end }}
+  <div class="meta">
+    {{ with .Params.categories }}{{ $c := index . 0 }}<a href="{{ (printf "categories/%s/" ($c | urlize)) | relURL }}">{{ $c }}</a> · {{ end }}
+    <time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+  </div>
+  <a class="u-url" href="{{ .Permalink }}" hidden>permalink</a>
+  <a class="p-author h-card" href="{{ .Site.BaseURL | relLangURL }}" hidden>{{ .Site.Title }}</a>
+  <div class="e-content">
+    {{ .Content }}
+  </div>
+  {{ if .Site.Params.include_conversation }}
+  <script type="text/javascript" src="https://micro.blog/conversation.js?url={{ .Permalink }}"></script>
+  {{ end }}
+</article>
+{{ end }}

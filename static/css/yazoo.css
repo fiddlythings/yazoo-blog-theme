@@ -32,8 +32,11 @@ nav.cats a{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:
 nav.cats a:hover,nav.cats a[aria-current="page"]{color:var(--orange)}
 
 /* ---------- banner ---------- */
+/* Cap the banner to a band so it never fills the viewport on wide/tall screens
+   (full-width height:auto made it ~600px+ on desktop). Crop with object-fit so
+   posts stay above the fold; scales down on phones. */
 .banner{width:100%;overflow:hidden;border-bottom:1px solid var(--line)}
-.banner img{width:100%;height:auto;display:block}
+.banner img{width:100%;height:clamp(150px,30vh,320px);object-fit:cover;object-position:center;display:block}
 
 /* ---------- shared photo ---------- */
 .photo{display:block;border-radius:2px}
