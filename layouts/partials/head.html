@@ -10,6 +10,15 @@
 @font-face{font-family:Fraunces;src:url({{ "fonts/Fraunces.woff2" | relURL }}) format('woff2');font-weight:100 900;font-display:swap}
 </style>
 
+{{/* --- Theme stylesheet (self-contained) ---
+      The theme serves its OWN design system at /css/yazoo.css and links it here.
+      We do NOT put the design in Micro.blog's custom.css: that path is the user's
+      editable "Edit CSS" override slot (empty by default) and it shadows a theme's
+      static/custom.css. Linking our own file means a theme update ships the CSS —
+      no manual Edit CSS paste. The override slot's custom.css is still linked by
+      microblog_head.html below (after this), so any user tweak there wins. */}}
+<link rel="stylesheet" href="{{ "css/yazoo.css" | relURL }}?{{ .Site.Params.theme_seconds }}">
+
 {{/* --- Micro.blog head contract ---
       Delegated to the platform's own partial rather than reproduced here.
       On live Micro.blog this is provided by the built-in "Blank" base (template

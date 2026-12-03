@@ -22,18 +22,26 @@ Requires a paid Micro.blog plan (custom themes are a paid feature).
 4. **Travel** and **Field Notes** are Micro.blog *categories*: create posts with
    those categories and the nav filters to them.
 
+### Self-contained CSS (no "Edit CSS" paste needed)
+
+The design system lives in **`static/css/yazoo.css`** and is linked explicitly from
+`layouts/partials/head.html`. It is deliberately **not** named `custom.css`: on
+Micro.blog, `/custom.css` is the user's editable **Edit CSS** override slot (empty
+by default) and shadows a theme's `static/custom.css`. Serving our own
+`css/yazoo.css` means a theme update ships the styling — nothing to paste. The Edit
+CSS slot remains available for per-site tweaks (it loads after, so it wins).
+
 ### A note on binary assets (font, logo, banner)
 
 The theme bundles its font and images under `static/` (`static/fonts/Fraunces.woff2`,
-`static/img/yazoo-bikes-lockup.svg`, `static/img/header.png`). If the custom-theme
-clone does not serve these, upload them under **Posts → Uploads** and set the
-header image via the `banner_url` param; the font/logo paths are referenced from
-`static/custom.css` and the templates.
+`static/img/yazoo-bikes-lockup.svg`, `static/img/header.png`); Micro.blog serves
+these from the cloned theme (verified live 2026-12-02). If a future clone does not,
+upload them under **Posts → Uploads** and reference by URL instead.
 
 ## Structure
 
 - `layouts/` — templates (feed, single post, category term pages, masthead, footer).
-- `static/custom.css` — the design system (CSS custom properties; brand orange is one edit-point).
+- `static/css/yazoo.css` — the design system (CSS custom properties; brand orange is one edit-point).
 - `static/fonts/` — Fraunces (SIL OFL 1.1, no Reserved Font Name) + its license.
 - `static/img/` — outlined `yazoo-bikes-lockup.svg` wordmark + `header.png` banner.
 - `plugin.json` / `theme.toml` — Micro.blog plug-in + Hugo theme metadata.
